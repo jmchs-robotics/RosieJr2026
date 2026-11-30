@@ -11,7 +11,6 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.util.Units;
-import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -58,9 +57,7 @@ public final class Constants {
 
     public static final int pivotMotorID = 9;
 
-
-    
-    public static final double kP = 0.5;
+    public static final double kP = 20;
     public static final double kI = 0;
     public static final double kD = 0.1;
   }

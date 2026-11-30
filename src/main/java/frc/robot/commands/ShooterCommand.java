@@ -20,7 +20,7 @@ public class ShooterCommand extends Command {
 
   @Override
   public void execute() {
-    m_shooter.setWheelMotors(1);
+    m_shooter.setWheelMotors(0.3);
   }
 
   @Override

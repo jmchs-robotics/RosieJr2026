@@ -17,7 +17,7 @@ public class PivotCommand extends Command {
   @Override
   public void execute() {
     m_pivot.setPosition(Units.Rotations.of(0.3));
-    ;
+    // m_pivot.setMotor(0.3);
   }
 
   @Override
