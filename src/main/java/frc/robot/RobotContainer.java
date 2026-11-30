@@ -221,7 +221,7 @@ public class RobotContainer {
 
     driveController.a().whileTrue(new ShooterCommand(shooter));
 
-    driveController.y().onTrue(new PivotCommand(pivot));
+    driveController.y().whileTrue(new PivotCommand(pivot));
   }
 
   /**

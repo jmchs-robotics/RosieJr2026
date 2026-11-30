@@ -58,21 +58,16 @@ public final class Constants {
 
     public static final int pivotMotorID = 9;
 
-    public static final double kP = 0;
-    public static final double kI = 0;
-    public static final double kD = 0;
 
-    public static final Angle kAngleDown = edu.wpi.first.units.Units.Rotations.of(0);
-    public static final Angle kAngleUp = edu.wpi.first.units.Units.Rotations.of(-0.26);
+    
+    public static final double kP = 0.5;
+    public static final double kI = 0;
+    public static final double kD = 0.1;
   }
 
   public static final class ShooterConstants {
 
     public static final int rightMotorID = 10;
     public static final int leftMotorID = 11;
-
-    public static final double kP = 0;
-    public static final double kI = 0;
-    public static final double kD = 0;
   }
 }
