@@ -96,6 +96,8 @@ dependencies {
 
     def akitJson = new groovy.json.JsonSlurper().parseText(new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
     annotationProcessor "org.littletonrobotics.akit:akit-autolog:$akitJson.version"
+
+    implementation 'net.calicoctl:bulldoglib'
 }
 
 test {
@@ -216,3 +218,5 @@ spotless {
         endWithNewline()
     }
 }
+
+downloadDepsPreemptively.dependsOn gradle.includedBuild('BulldogLib').task(':bulldoglib:jar')
