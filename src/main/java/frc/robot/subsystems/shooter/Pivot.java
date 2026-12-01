@@ -7,12 +7,13 @@ import com.ctre.phoenix6.signals.NeutralModeValue;
 import edu.wpi.first.units.Units;
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.Constants;
 import frc.robot.Constants.PivotConstants;
 import net.calicoctl.bulldoglib.control.BulldogTalonFX;
 
 public class Pivot extends SubsystemBase {
 
-  private final BulldogTalonFX pivotMotor1;
+  private final BulldogTalonFX pivotMotor;
 
   private final TalonFXConfiguration config;
 
@@ -25,21 +26,27 @@ public class Pivot extends SubsystemBase {
     config.Slot0.kD = PivotConstants.kD;
     config.MotorOutput.NeutralMode = NeutralModeValue.Brake;
     config.MotorOutput.Inverted = InvertedValue.CounterClockwise_Positive;
+    config.Feedback.SensorToMechanismRatio = PivotConstants.pivotGearRatio;
 
-    pivotMotor1 = new BulldogTalonFX(PivotConstants.pivotMotorID, "pivotMotor", config, true);
+    pivotMotor =
+        new BulldogTalonFX(PivotConstants.pivotMotorID, "pivotMotor", config, Constants.tuningMode);
 
-    pivotMotor1.resetPosition(0);
+    pivotMotor.resetPosition(0);
   }
 
   public void stopMotor() {
-    pivotMotor1.stop();
+    pivotMotor.stop();
   }
 
   public void setPosition(Angle angle) {
-    pivotMotor1.setControl(new PositionVoltage(angle.in(Units.Rotations)));
+    pivotMotor.setControl(new PositionVoltage(angle.in(Units.Rotations)));
+  }
+
+  public void resetPosition() {
+    pivotMotor.resetPosition(0);
   }
 
   public void setMotor(double speed) {
-    pivotMotor1.set(speed);
+    pivotMotor.set(speed);
   }
 }

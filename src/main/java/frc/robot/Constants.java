@@ -11,6 +11,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.wpilibj.RobotBase;
 
 /**
@@ -60,6 +61,10 @@ public final class Constants {
     public static final double kP = 20;
     public static final double kI = 0;
     public static final double kD = 0.1;
+
+    public static final double pivotGearRatio = 125;
+    public static final Angle intakeAngle = edu.wpi.first.units.Units.Rotations.of(0.3);
+    public static final Angle extakeAngle = edu.wpi.first.units.Units.Rotations.of(0);
   }
 
   public static final class ShooterConstants {
