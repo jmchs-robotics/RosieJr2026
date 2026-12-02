@@ -71,5 +71,8 @@ public final class Constants {
 
     public static final int rightMotorID = 10;
     public static final int leftMotorID = 11;
+
+    public static final double intakeSpeed = -0.3;
+    public static final double extakeSpeed = 0.3;
   }
 }

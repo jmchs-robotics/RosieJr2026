@@ -8,11 +8,14 @@ import frc.robot.subsystems.shooter.Shooter;
 public class ShooterCommand extends Command {
 
   private final Shooter m_shooter;
+  private final double m_wheelSpeed;
 
-  public ShooterCommand(Shooter shooterWheels) {
+  public ShooterCommand(Shooter shooterWheels, double wheelSpeed) {
 
     m_shooter = shooterWheels;
     addRequirements(m_shooter);
+
+    m_wheelSpeed = wheelSpeed;
   }
 
   @Override
@@ -20,7 +23,7 @@ public class ShooterCommand extends Command {
 
   @Override
   public void execute() {
-    m_shooter.setWheelMotors(0.3);
+    m_shooter.setWheelMotors(m_wheelSpeed);
   }
 
   @Override
