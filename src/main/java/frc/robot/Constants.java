@@ -58,12 +58,14 @@ public final class Constants {
 
     public static final int pivotMotorID = 9;
 
-    public static final double kP = 20;
+    public static final double kP = 40;
     public static final double kI = 0;
-    public static final double kD = 0.1;
+    public static final double kD = 0.02;
 
     public static final double pivotGearRatio = 125;
-    public static final Angle intakeAngle = edu.wpi.first.units.Units.Rotations.of(0.3);
+    public static final Angle intakeCellAngle = edu.wpi.first.units.Units.Rotations.of(0.18);
+    public static final Angle intakeShellAngle = edu.wpi.first.units.Units.Rotations.of(0.2);
+
     public static final Angle extakeAngle = edu.wpi.first.units.Units.Rotations.of(0);
   }
 

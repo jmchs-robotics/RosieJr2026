@@ -20,7 +20,6 @@ public class PivotCommand extends Command {
   @Override
   public void execute() {
     m_pivot.setPosition(angle);
-    // m_pivot.setMotor(0.3);
   }
 
   @Override

@@ -69,6 +69,10 @@ public class Pivot extends SubsystemBase {
     pivotMotor.resetPosition(0);
   }
 
+  public double getPosition() {
+    return pivotMotor.getMechanismPosition();
+  }
+
   /**
    * sets thepivot motor to the given percent speed
    *

@@ -52,6 +52,8 @@ public class RobotContainer {
   private final Shooter shooter;
   private final Pivot pivot;
 
+  private boolean pivotFlag;
+
   private final LoggedDashboardChooser<Command> autoChooser;
 
   private SwerveDriveSimulation driveSimulation = null;
@@ -59,6 +61,8 @@ public class RobotContainer {
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     redFlip = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
+
+    pivotFlag = true;
 
     shooter = new Shooter();
     pivot = new Pivot();
@@ -178,21 +182,44 @@ public class RobotContainer {
 
     driveController.b().whileTrue(new ShooterCommand(shooter, ShooterConstants.extakeSpeed));
 
-    driveController
-        .y()
-        .whileTrue(
-            Commands.sequence(
-                new InstantCommand(() -> pivot.resetPosition()),
-                new PivotCommand(pivot, PivotConstants.intakeAngle)));
-    driveController.x().whileTrue(new PivotCommand(pivot, PivotConstants.extakeAngle));
+    operatorController
+        .rightBumper()
+        .whileTrue(Commands.runEnd(() -> pivot.setMotor(0.1), () -> pivot.stopMotor()));
+    operatorController
+        .leftBumper()
+        .whileTrue(Commands.runEnd(() -> pivot.setMotor(-0.1), () -> pivot.stopMotor()));
+
+    // driveController
+    //     .y()
+    //     .whileTrue(
+    //         Commands.sequence(
+    //             new InstantCommand(() -> pivot.resetPosition()),
+    //             new PivotCommand(pivot, PivotConstants.intakeAngle)));
+    // driveController.x().whileTrue(new PivotCommand(pivot, PivotConstants.extakeAngle));
 
     operatorController
         .y()
-        .whileTrue(
+        .onTrue(
             Commands.sequence(
-                new InstantCommand(() -> pivot.resetPosition()),
-                new PivotCommand(pivot, PivotConstants.intakeAngle)));
-    operatorController.x().whileTrue(new PivotCommand(pivot, PivotConstants.extakeAngle));
+                new InstantCommand(
+                    () -> {
+                      if (pivot.getPosition() < 0.005) {
+                        pivot.resetPosition();
+                      }
+                    }),
+                new PivotCommand(pivot, PivotConstants.intakeShellAngle)));
+    operatorController
+        .b()
+        .onTrue(
+            Commands.sequence(
+                new InstantCommand(
+                    () -> {
+                      if (pivot.getPosition() < 0.005) {
+                        pivot.resetPosition();
+                      }
+                    }),
+                new PivotCommand(pivot, PivotConstants.intakeCellAngle)));
+    operatorController.x().onTrue(new PivotCommand(pivot, PivotConstants.extakeAngle));
   }
 
   /**
